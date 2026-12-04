@@ -4,7 +4,7 @@ local ADDON, ns = ...
 local L = ns.L
 _G.CraftSmart = ns
 
-ns.version = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "1.60.1k"
+ns.version = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "1.60.1l"
 ns.professions, ns.order, ns.bySkillLine, ns.byName, ns.VENDOR, ns.VENDOR_ID = {}, {}, {}, {}, {}, {}
 ns.live = {}          -- [profKey][normName] = recipeInfo snapshot from the open profession window
 ns.loading = {}

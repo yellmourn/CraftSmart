@@ -12,7 +12,7 @@
 ## Notes-zhTW: WoW: Forever專業升級指南、製作視窗與製作佇列，附帶拍賣場購物清單並支援TSM。
 ## Notes-koKR: WoW: Forever 전문기술 레벨업 가이드, 제작 창과 제작 대기열. 경매장 쇼핑 목록과 TSM 지원 포함.
 ## Author: Yellmourn
-## Version: 1.60.1k
+## Version: 1.60.1l
 ## IconTexture: Interface\AddOns\CraftSmart\Media\CraftSmartIcon
 ## Category: Professions
 ## SavedVariables: CraftSmartDB
