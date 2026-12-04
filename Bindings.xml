@@ -1,0 +1,4 @@
+<Bindings>
+    <Binding name="CLICK CraftSmartQueueStart:LeftButton" header="CRAFTSMART" category="ADDONS">
+    </Binding>
+</Bindings>

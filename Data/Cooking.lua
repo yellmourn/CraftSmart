@@ -1,0 +1,47 @@
+local _, ns = ...
+-- Source: https://www.wow-professions.com/forever/cooking-leveling-guide
+-- Each skill range lists several interchangeable recipes; pick the one you can source.
+ns:RegisterProfession({
+    key = "Cooking", skillLine = 185, icon = "Interface\\Icons\\INV_Misc_Food_15",
+    source = "https://www.wow-professions.com/forever/cooking-leveling-guide",
+    trainers = {
+        { at = 1, title = "Apprentice Cooking", text = "Any capital or starting-zone trainer, no level requirement. Learn Basic Campfire Kit (Simple Wood + Flint and Tinder) and place the fire from your bags. Spices and water come from Cooking Supply vendors.", skill = 1, level = 1, cap = 75, who = { "Alegorn", "Cook Ghilm", "Crystal Boughman", "Daryl Riknussun", "Gremlock Pilsnor", "Stephen Ryback", "Tomas", "Zarrin", "Hnaz Blunderflame", "Katherine Lee", "Aska Mistrunner", "Eunice Burch", "William Pickman", "Mudduk", "Pyall Silentstride", "Slagg", "Zamja", "Gorg", "Ortak Lomgok", "Zerril Softbreeze", "Nyalah Brightfire" } },
+        { at = 50, title = "Journeyman", text = "Same trainers. Learn it before 75 or you stop gaining points.", skill = 50, level = 1, cap = 150, cost = 500, who = { "Alegorn", "Cook Ghilm", "Crystal Boughman", "Daryl Riknussun", "Gremlock Pilsnor", "Stephen Ryback", "Tomas", "Zarrin", "Hnaz Blunderflame", "Katherine Lee", "Aska Mistrunner", "Eunice Burch", "William Pickman", "Mudduk", "Pyall Silentstride", "Slagg", "Zamja", "Gorg", "Ortak Lomgok", "Zerril Softbreeze", "Nyalah Brightfire" } },
+        { at = 150, title = "Expert", text = "Buy the Expert Cookbook and read it to learn Expert Cooking.", skill = 125, level = 1, cap = 225, whoLabel = "Expert Cookbook vendors", who = { "Wulan", "Shandrina" } },
+        { at = 225, title = "Artisan", text = "Quest Clamlette Surprise. Horde: 'To Gadgetzan You Go!' from Zamja (Orgrimmar). Alliance: 'I Know A Guy...' from Daryl Riknussun (Ironforge). Bring 12 Giant Egg, 10 Zesty Clam Meat and 20 Alterac Swiss to Dirge Quikcleave in Gadgetzan, then buy every recipe from Gikkix in Steamwheedle Port. Untested on Forever.", skill = 225, level = 35, cap = 300, whoLabel = "Quest", who = { "Zamja", "Daryl Riknussun", "Dirge Quikcleave" } },
+    },
+    changes = {
+        "Cooking keeps all of its Classic skill ranges.",
+        "Campfires are an item (Basic Campfire Kit) instead of a placed world object.",
+        "Trainers and vendors are listed for Forever's world, including Expert Cookbook sellers at 125.",
+    },
+    steps = {
+        { 1, 50, "Brilliant Smallfish", 55, { { "Raw Brilliant Smallfish", 1, v = 1 } }, group = "c1", note = "The two fish are usually the cheapest." },
+        { 1, 50, "Slitherskin Mackerel", 55, { { "Raw Slitherskin Mackerel", 1, v = 1 } }, group = "c1" },
+        { 1, 50, "Charred Wolf Meat", 55, { { "Stringy Wolf Meat", 1 } }, group = "c1" },
+        { 1, 50, "Roasted Boar Meat", 55, { { "Chunk of Boar Meat", 1 } }, group = "c1" },
+        { 1, 50, "Crispy Bat Wing", 55, { { "Meaty Bat Wing", 1 } }, group = "c1", note = "Horde only. Recipe: Abigail Shiel (Tirisfal Glades)." },
+        { 1, 50, "Scorpid Surprise", 55, { { "Scorpid Stinger", 1 } }, group = "c1", note = "Horde only. Recipe: Grimtak (Durotar)." },
+        { 1, 50, "Kaldorei Spider Kabob", 55, { { "Small Spider Leg", 1 } }, group = "c1", note = "Alliance only." },
+        { 50, 100, "Longjaw Mud Snapper", 55, { { "Raw Longjaw Mud Snapper", 1, v = 1 } }, group = "c50", note = "Learn Journeyman Cooking first, or you stop getting points at 75." },
+        { 50, 100, "Rainbow Fin Albacore", 55, { { "Raw Rainbow Fin Albacore", 1, v = 1 } }, group = "c50" },
+        { 50, 100, "Smoked Bear Meat", 70, { { "Bear Meat", 1 } }, group = "c50", note = "Turns yellow sooner - make 65-75." },
+        { 50, 100, "Strider Stew", 55, { { "Strider Meat", 1 }, { "Shiny Red Apple", 1, v = 1 } }, group = "c50" },
+        { 100, 130, "Bristle Whisker Catfish", 28, { { "Raw Bristle Whisker Catfish", 1, v = 1 } }, group = "c100", note = "Buy ~53 total - 25 more are used at 130-150." },
+        { 100, 130, "Cooked Crab Claw", 35, { { "Crawler Claw", 1 }, { "Mild Spices", 1, v = 1 } }, group = "c100", note = "Alliance only." },
+        { 130, 150, "Bristle Whisker Catfish", 25, { { "Raw Bristle Whisker Catfish", 1, v = 1 } }, group = "c130" },
+        { 130, 150, "Curiously Tasty Omelet", 20, { { "Raptor Egg", 1 }, { "Hot Spices", 1, v = 1 } }, group = "c130" },
+        { 130, 150, "Goblin Deviled Clams", 25, { { "Tangy Clam Meat", 1 }, { "Hot Spices", 1, v = 1 } }, group = "c130" },
+        { 130, 150, "Hot Lion Chops", 25, { { "Lion Meat", 1 }, { "Hot Spices", 1, v = 1 } }, group = "c130", note = "Horde only." },
+        { 150, 175, "Goblin Deviled Clams", 28, { { "Tangy Clam Meat", 1 }, { "Hot Spices", 1, v = 1 } }, group = "c150", note = "Bristle Whisker Catfish also works but is green from 160 (about 90 for these 25 points)." },
+        { 150, 175, "Curiously Tasty Omelet", 30, { { "Raptor Egg", 1 }, { "Hot Spices", 1, v = 1 } }, group = "c150" },
+        { 150, 175, "Hot Lion Chops", 25, { { "Lion Meat", 1 }, { "Hot Spices", 1, v = 1 } }, group = "c150", note = "Horde only." },
+        { 175, 225, "Roast Raptor", 55, { { "Raptor Flesh", 1 }, { "Hot Spices", 1, v = 1 } }, group = "c175", note = "Usually the cheapest." },
+        { 175, 225, "Mithril Headed Trout", 55, { { "Raw Mithril Head Trout", 1, v = 1 } }, group = "c175" },
+        { 175, 225, "Soothing Turtle Bisque", 55, { { "Turtle Meat", 1 }, { "Soothing Spices", 1, v = 1 } }, group = "c175" },
+        { 225, 285, "Spotted Yellowtail", 72, { { "Raw Spotted Yellowtail", 1 } }, group = "c225", untested = true, note = "Buy whichever fish is cheaper. Recipe: Gikkix (Steamwheedle Port, Tanaris)." },
+        { 225, 285, "Filet of Redgill", 72, { { "Raw Redgill", 1 } }, group = "c225", untested = true, note = "Recipe: Kelsey Yance (Booty Bay)." },
+        { 285, 300, "Nightfin Soup", 18, { { "Raw Nightfin Snapper", 1 }, { "Refreshing Spring Water", 1, v = 1 } }, group = "c285", untested = true, note = "Recipe: Gikkix (Steamwheedle Port, Tanaris)." },
+        { 285, 300, "Filet of Redgill", 69, { { "Raw Redgill", 1 } }, group = "c285", untested = true, note = "Use if you fished your own Raw Redgill." },
+    },
+})

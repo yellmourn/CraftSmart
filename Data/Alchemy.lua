@@ -1,0 +1,63 @@
+local _, ns = ...
+-- Source: https://www.wow-professions.com/forever/alchemy-leveling-guide
+-- Step format: { from, to, "Recipe", crafts, { {"Reagent", qtyPerCraft, v=1 (vendor)} }, ... }
+ns:RegisterProfession({
+    key = "Alchemy", skillLine = 171, icon = "Interface\\Icons\\Trade_Alchemy",
+    source = "https://www.wow-professions.com/forever/alchemy-leveling-guide",
+    trainers = {
+        { at = 1, title = "Apprentice Alchemy", text = "No level requirement. Vials are sold by Alchemy Supply and Trade Supply vendors.", skill = 1, level = 1, cap = 75, who = { "Cyndra Kindwhisper", "Ghak Healtouch", "Alchemist Mallory", "Iaadaria Bitterwind", "Tel'Athir", "Vosur Brakthel", "Milla Fairancora", "Carolai Anise", "Miao'zan", "Kray", "Whuut", "Doctor Martin Felben", "Nyassa Swiftdraught", "Valiena Swiftgale" } },
+        { at = 55, title = "Journeyman", text = "Learn it before 75 - you can't go past 75 without it.", skill = 50, level = 10, cap = 150, cost = 500, who = { "Yelmak", "Doctor Marsh", "Bena Winterhoof", "Lilyssia Nightbreeze", "Tally Berryfizz", "Sylvanna Forestmoon", "Serge Hinott", "Kylanna", "Jaxin Chong" } },
+        { at = 150, title = "Expert", skill = 125, level = 20, cap = 225, cost = 5000, who = { "Doctor Herbert Halsey", "Ainethil", "Linzy Blackbolt" } },
+        { at = 225, title = "Artisan", text = "Everything past 225 is untested on Forever and based on Classic.", skill = 200, level = 35, cap = 300, cost = 50000, who = { "Rogvar", "Kylanna Windwhisper", "Master Mycologist Shurome" } },
+    },
+    changes = {
+        "Healing potions moved to First Aid; other Alchemy skill ranges are the same as Classic.",
+        "Apprentice has no level requirement.",
+        "225-300 hasn't been tested on Forever yet and is based on Classic.",
+        "Pairing Alchemy with Herbalism avoids most Auction House herb costs.",
+    },
+    steps = {
+        { 1, 11, "Minor Arcane Elixir", 10, { { "Peacebloom", 1 }, { "Empty Vial", 1, v = 1 } }, group = "a1" },
+        { 1, 11, "Elixir of Minor Force", 10, { { "Silverleaf", 1 }, { "Empty Vial", 1, v = 1 } }, group = "a1", note = "Use instead if Silverleaf is cheaper than Peacebloom." },
+        { 11, 56, "Elixir of Minor Defense", 45, { { "Silverleaf", 1 }, { "Peacebloom", 1 }, { "Empty Vial", 1, v = 1 } } },
+        { 56, 70, "Minor Mana Potion", 15, { { "Mageroyal", 1 }, { "Peacebloom", 1 }, { "Empty Vial", 1, v = 1 } } },
+        { 70, 90, "Elixir of Minor Fortitude", 23, { { "Earthroot", 2 }, { "Peacebloom", 1 }, { "Empty Vial", 1, v = 1 } }, group = "a66", yellow = 80, note = "Turns yellow at 80; the last 10 points may need a few extra crafts." },
+        { 70, 90, "Rage Potion", 20, { { "Sharp Claw", 1 }, { "Briarthorn", 1 }, { "Empty Vial", 1, v = 1 } }, group = "a66", note = "Orange until 90, so you need fewer. Recipe: Hagrus (Orgrimmar), Ranik (Ratchet) or Xandar Goodbeard (Loch Modan) - limited supply, or the Auction House." },
+        { 90, 120, "Elixir of Wisdom", 30, { { "Mageroyal", 1 }, { "Briarthorn", 2 }, { "Empty Vial", 1, v = 1 } } },
+        { 120, 130, "Lesser Mana Potion", 10, { { "Mageroyal", 1 }, { "Stranglekelp", 1 }, { "Empty Vial", 1, v = 1 } } },
+        { 130, 150, "Fire Oil", 20, { { "Firefin Snapper", 2 }, { "Empty Vial", 1, v = 1 } }, yield = 2, group = "a130", note = "Makes 2 oils per craft. Keep 32 oils for Elixir of Fire Power at 150." },
+        { 130, 150, "Lesser Mana Potion", 20, { { "Mageroyal", 1 }, { "Stranglekelp", 1 }, { "Empty Vial", 1, v = 1 } }, group = "a130" },
+        { 150, 166, "Elixir of Fire Power", 16, { { "Fire Oil", 2 }, { "Kingsblood", 1 }, { "Leaded Vial", 1, v = 1 } }, group = "a150" },
+        { 150, 166, "Lesser Mana Potion", 22, { { "Mageroyal", 1 }, { "Stranglekelp", 1 }, { "Empty Vial", 1, v = 1 } }, group = "a150" },
+        { 166, 195, "Mana Potion", 35, { { "Stranglekelp", 1 }, { "Kingsblood", 1 }, { "Leaded Vial", 1, v = 1 } } },
+        { 195, 225, "Nature Protection Potion", 36, { { "Liferoot", 1 }, { "Stranglekelp", 1 }, { "Leaded Vial", 1, v = 1 } }, note = "Recipe is bind on pickup - buy it on this character." },
+        { 225, 235, "Nature Protection Potion", 31, { { "Liferoot", 1 }, { "Stranglekelp", 1 }, { "Leaded Vial", 1, v = 1 } }, untested = true, green = 230, note = "Green from 230, so you might need a few more." },
+        { 235, 250, "Elixir of Greater Intellect", 15, { { "Blindweed", 1 }, { "Khadgar's Whisker", 1 }, { "Crystal Vial", 1, v = 1 } }, untested = true },
+        { 250, 260, "Stonescale Oil", 47, { { "Stonescale Eel", 1 }, { "Leaded Vial", 1, v = 1 } }, yield = 2, untested = true, note = "Keep all 94 oils - the Elixirs of Greater Defense at 265 need them. If Stonescale Eel is expensive, skip this and make about 21 more Elixirs of Greater Intellect to 265, then Superior Mana Potions." },
+        { 260, 265, "Elixir of Greater Intellect", 12, { { "Blindweed", 1 }, { "Khadgar's Whisker", 1 }, { "Crystal Vial", 1, v = 1 } }, untested = true },
+        { 265, 300, "Elixir of Greater Defense", 44, { { "Stonescale Oil", 2 }, { "Sungrass", 1 }, { "Crystal Vial", 1, v = 1 } }, group = "a265", untested = true, note = "Recipe: Elixir of Superior Defense - Kor'geld (Orgrimmar) or Soolie Berryfizz (Ironforge). Uses the 94 Stonescale Oil from 250-260." },
+        { 265, 300, "Superior Mana Potion", 55, { { "Sungrass", 2 }, { "Blindweed", 2 }, { "Crystal Vial", 1, v = 1 } }, group = "a265", untested = true, note = "Use if Stonescale Oil is expensive. Recipe: Algernon (Undercity) or Ulthir (Darnassus)." },
+        { 265, 300, "Draught of Detect Demon", 55, { { "Gromsblood", 2 }, { "Crystal Vial", 1, v = 1 } }, group = "a265", untested = true, yellow = 265, green = 285, grey = 305, note = "Trainer recipe, no recipe to buy. Not in the wow-professions guide; route planners using Forever's game data use it. Green from 285, so the count is an estimate." },
+    },
+    -- Extra recipes from the guide's "Recipes from the Auction House / Vendors" tables
+    -- { "Recipe", learn, yellow, grey, reagents }
+    candidates = {
+        { "Elixir of the Sages", 270, 285, 325, { { "Dreamfoil", 1 }, { "Plaguebloom", 2 }, { "Crystal Vial", 1, v = 1 } }, kind = "ah", source = "Recipe from the Auction House" },
+        { "Elixir of Brute Force", 275, 290, 330, { { "Gromsblood", 2 }, { "Plaguebloom", 2 }, { "Crystal Vial", 1, v = 1 } }, kind = "ah", source = "Recipe from the Auction House" },
+        { "Elixir of the Mongoose", 280, 295, 335, { { "Mountain Silversage", 2 }, { "Plaguebloom", 2 }, { "Crystal Vial", 1, v = 1 } }, kind = "ah", source = "Recipe from the Auction House" },
+        { "Greater Stoneshield Potion", 280, 295, 335, { { "Stonescale Oil", 3 }, { "Thorium Ore", 1 }, { "Crystal Vial", 1, v = 1 } }, kind = "ah", source = "Recipe from the Auction House" },
+        { "Greater Arcane Elixir", 285, 300, 340, { { "Dreamfoil", 3 }, { "Mountain Silversage", 1 }, { "Crystal Vial", 1, v = 1 } }, kind = "ah", source = "Recipe from the Auction House" },
+        { "Purification Potion", 285, 300, 340, { { "Icecap", 2 }, { "Plaguebloom", 2 }, { "Crystal Vial", 1, v = 1 } }, kind = "ah", source = "Recipe from the Auction House" },
+        { "Greater Arcane Protection Potion", 290, 305, 345, { { "Dream Dust", 1 }, { "Dreamfoil", 1 }, { "Crystal Vial", 1, v = 1 } }, kind = "ah", source = "Recipe from the Auction House" },
+        { "Greater Fire Protection Potion", 290, 305, 345, { { "Elemental Fire", 1 }, { "Dreamfoil", 1 }, { "Crystal Vial", 1, v = 1 } }, kind = "ah", source = "Recipe from the Auction House" },
+        { "Greater Frost Protection Potion", 290, 305, 345, { { "Elemental Water", 1 }, { "Dreamfoil", 1 }, { "Crystal Vial", 1, v = 1 } }, kind = "ah", source = "Recipe from the Auction House" },
+        { "Greater Holy Protection Potion", 290, 305, 345, { { "Elemental Air", 1 }, { "Dreamfoil", 1 }, { "Crystal Vial", 1, v = 1 } }, kind = "ah", source = "Recipe from the Auction House" },
+        { "Greater Nature Protection Potion", 290, 305, 345, { { "Elemental Earth", 1 }, { "Dreamfoil", 1 }, { "Crystal Vial", 1, v = 1 } }, kind = "ah", source = "Recipe from the Auction House" },
+        { "Greater Shadow Protection Potion", 290, 305, 345, { { "Shadow Oil", 1 }, { "Dreamfoil", 1 }, { "Crystal Vial", 1, v = 1 } }, kind = "ah", source = "Recipe from the Auction House" },
+        { "Greater Dreamless Sleep Potion", 275, 290, 330, { { "Dreamfoil", 2 }, { "Golden Sansam", 1 }, { "Crystal Vial", 1, v = 1 } }, kind = "vendor", source = "Rin'wosho the Trader (Zandalar Friendly), bind on pickup" },
+        { "Mageblood Elixir", 275, 290, 330, { { "Dreamfoil", 1 }, { "Plaguebloom", 2 }, { "Crystal Vial", 1, v = 1 } }, kind = "vendor", source = "Rin'wosho the Trader (Zandalar Revered), bind on pickup" },
+        { "Living Action Potion", 285, 300, 340, { { "Icecap", 2 }, { "Mountain Silversage", 2 }, { "Heart of the Wild", 2 }, { "Crystal Vial", 1, v = 1 } }, kind = "vendor", source = "Rin'wosho the Trader (Zandalar Exalted), bind on pickup" },
+        { "Major Troll's Blood Elixir", 290, 305, 345, { { "Gromsblood", 1 }, { "Plaguebloom", 2 }, { "Crystal Vial", 1, v = 1 } }, kind = "vendor", source = "Rin'wosho the Trader (Zandalar Honored), bind on pickup" },
+        { "Major Mana Potion", 295, 310, 350, { { "Dreamfoil", 3 }, { "Icecap", 2 }, { "Crystal Vial", 1, v = 1 } }, kind = "vendor", source = "Magnus Frostwake (Western Plaguelands), bind on pickup" },
+    },
+})

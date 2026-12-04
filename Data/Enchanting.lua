@@ -1,0 +1,52 @@
+local _, ns = ...
+-- Source: https://www.wow-professions.com/forever/enchanting-leveling-guide
+local A, B = "Route A: Lesser Magic Essence", "Route B: Strange Dust"
+ns:RegisterProfession({
+    key = "Enchanting", skillLine = 333, icon = "Interface\\Icons\\Trade_Engraving",
+    source = "https://www.wow-professions.com/forever/enchanting-leveling-guide",
+    trainers = {
+        { at = 1, title = "Apprentice Enchanting", text = "No level requirement. Copper Rod and Mote of Magic are sold by the Enchanting Supply vendor near the capital trainer (the Zephras Isle trainer sells them directly).", skill = 1, level = 1, cap = 75, who = { "Jhag", "Malcomb Wynn", "Mot Dawnstrider", "Vance Undergloom", "Betty Quin", "Thonys Pillarstone", "Lalina Summermoon", "Alanna Raveneye" } },
+        { at = 70, title = "Journeyman", skill = 50, level = 10, cap = 150, cost = 500, who = { "Godan", "Lavinia Crowe", "Teg Dawnstrider", "Lucan Cordell", "Gimble Thistlefuzz", "Taladan", "Xylinnia Starshine" } },
+        { at = 150, title = "Expert", skill = 125, level = 20, cap = 225, cost = 5000, who = { "Hgarth", "Kitta Firewind" } },
+        { at = 225, title = "Artisan", text = "Annora in Uldaman (back entrance) is the only Artisan trainer; she appears after the mobs around her are cleared. Learn all her recipes - the 230+ recipes are taught nowhere else. Bring gold for every recipe and materials for about 50 Vision Dust to reach 250. Untested on Forever.", skill = 200, level = 35, cap = 300, cost = 50000, who = { "Annora" } },
+    },
+    changes = {
+        "New Forever recipes using Mote of Magic make the first 70 points cheaper than in Classic.",
+        "225-300 is mostly unchanged from Classic (some names and material counts differ) and untested on Forever.",
+        "Route A uses Lesser Magic Essence, Route B uses Strange Dust - pick whichever is cheaper on your realm.",
+    },
+    steps = {
+        { 1, 2, "Runed Copper Rod", 1, { { "Copper Rod", 1, v = 1 }, { "Mote of Magic", 1, v = 1 } } },
+        { 2, 21, "Enchant Bracer - Inferior Stamina", 19, { { "Mote of Magic", 1, v = 1 } } },
+        { 21, 70, "Enchant Bracer - Minor Deflect", 49, { { "Lesser Magic Essence", 1 } }, group = "e20", note = "Right-click a Greater Magic Essence to split it into 3 Lesser." },
+        { 21, 70, "Enchant Chest - Inferior Stamina", 49, { { "Strange Dust", 1 } }, group = "e20" },
+        { 70, 109, "Enchant Chest - Minor Absorption", 49, { { "Lesser Magic Essence", 1 } }, group = "e70", option = A },
+        { 70, 85, "Enchant Chest - Inferior Stamina", 21, { { "Strange Dust", 1 } }, group = "e70", option = B },
+        { 85, 100, "Enchant Bracer - Minor Stamina", 15, { { "Strange Dust", 2 } }, group = "e70", option = B },
+        { 100, 109, "Enchant Cloak - Minor Protection", 9, { { "Strange Dust", 2 } }, group = "e70", option = B },
+        { 109, 110, "Runed Silver Rod", 1, { { "Silver Rod", 1 }, { "Strange Dust", 3 }, { "Lesser Magic Essence", 4 }, { "Shadowgem", 1 } }, note = "Silver Rod is made by Blacksmiths - buy it on the Auction House." },
+        { 110, 125, "Greater Magic Wand", 23, { { "Simple Wood", 1, v = 1 }, { "Lesser Magic Essence", 2 } }, group = "e70", option = A },
+        { 110, 130, "Enchant Cloak - Minor Protection", 29, { { "Strange Dust", 2 } }, group = "e70", option = B, note = "Yellow the whole way. Not at 130 after these? Start the boots." },
+        { 125, 150, "Enchant 2H Weapon - Lesser Intellect", 37, { { "Lesser Magic Essence", 4 } }, group = "e70", option = A, note = "Formula: Kithas (Orgrimmar), Nata Dawnstrider (Thunder Bluff), Leo Sarn (Silverpine Forest) or Tilli Thistlefuzz (Ironforge) - buy the Minor Mana Oil and Lesser Wizard Oil formulas there too. No formula? 25x Enchant Boots - Minor Stamina (100 Strange Dust) instead." },
+        { 130, 150, "Enchant Boots - Minor Stamina", 20, { { "Strange Dust", 4 } }, group = "e70", option = B, note = "Alternative: Enchant Bracer - Lesser Stamina x20 (1 Soul Dust each) if 20 Soul Dust costs less than 80 Strange Dust." },
+        { 150, 151, "Runed Golden Rod", 1, { { "Golden Rod", 1 }, { "Iridescent Pearl", 1 }, { "Greater Astral Essence", 1 }, { "Soul Dust", 1 } } },
+        { 151, 165, "Minor Mana Oil", 16, { { "Soul Dust", 1 }, { "Maple Seed", 2, v = 1 }, { "Leaded Vial", 1, v = 1 } }, note = "Maple Seed: Reagent vendors. Leaded Vial: Alchemy Supply vendors." },
+        { 165, 200, "Enchant Boots - Lesser Agility", 44, { { "Soul Dust", 1 } }, group = "e165", option = "Boots to 200 (Soul Dust)" },
+        { 165, 185, "Enchant Boots - Lesser Agility", 22, { { "Soul Dust", 1 } }, group = "e165", option = "Boots to 185, then Bracer - Strength (Vision Dust)", note = "Pick this if 2 Vision Dust cost less than 3 Soul Dust." },
+        { 185, 200, "Enchant Bracer - Strength", 15, { { "Vision Dust", 1 } }, group = "e165", option = "Boots to 185, then Bracer - Strength (Vision Dust)" },
+        { 200, 201, "Runed Truesilver Rod", 1, { { "Truesilver Rod", 1 }, { "Black Pearl", 1 }, { "Greater Mystic Essence", 1 }, { "Vision Dust", 1 } } },
+        { 201, 220, "Lesser Wizard Oil", 25, { { "Vision Dust", 1 }, { "Stranglethorn Seed", 2, v = 1 }, { "Leaded Vial", 1, v = 1 } } },
+        { 220, 225, "Enchant Cloak - Greater Defense", 5, { { "Vision Dust", 1 } } },
+        { 225, 250, "Enchant Gloves - Agility", 37, { { "Vision Dust", 1 } }, untested = true, note = "Learn Artisan Enchanting and every recipe from Annora in Uldaman first - the recipes from 230 up are taught nowhere else." },
+        { 250, 270, "Lesser Mana Oil", 26, { { "Dream Dust", 1 }, { "Purple Lotus", 1 }, { "Crystal Vial", 1, v = 1 } }, group = "e250", untested = true, note = "Formula: Kania (Silithus, upstairs in the inn) - buy Formula: Wizard Oil there too (level 40). Crystal Vial: Mishta (Silithus) or any Alchemy Supply vendor." },
+        { 250, 270, "Enchant Bracer - Greater Strength", 23, { { "Dream Dust", 1 }, { "Lesser Nether Essence", 2 } }, group = "e250", untested = true, note = "Use if you have no Purple Lotus." },
+        { 270, 275, "Enchant Shield - Greater Stamina", 5, { { "Dream Dust", 6 } }, untested = true, note = "Formula: Daniel Bartlett (Undercity) or Mythrin'dir (Darnassus) - bind on pickup, buy it on this character." },
+        { 275, 295, "Wizard Oil", 26, { { "Illusion Dust", 3 }, { "Firebloom", 2 }, { "Crystal Vial", 1, v = 1 } }, group = "e275", untested = true, note = "Formula: Kania (Silithus)." },
+        { 275, 295, "Enchant Shield - Greater Stamina", 23, { { "Dream Dust", 6 } }, group = "e275", untested = true, note = "Use if Illusion Dust is expensive." },
+        { 295, 299, "Enchant Shield - Greater Stamina", 8, { { "Dream Dust", 6 } }, untested = true, note = "Or keep making Wizard Oil (about 15 more) if it sells well." },
+        { 299, 300, "Runed Arcanite Rod", 1, { { "Arcanite Rod", 1 }, { "Golden Pearl", 1 }, { "Illusion Dust", 10 }, { "Greater Eternal Essence", 4 }, { "Small Brilliant Shard", 4 }, { "Large Brilliant Shard", 2 } }, untested = true, note = "Formula: Lorelae Wintersong (Nighthaven, Moonglade). You can make it from 290 - many 300 recipes need it (Crusader). Not needed yet? Make it later and one more Shield for the last point." },
+    },
+    candidates = {
+        { "Enchant Bracer - Lesser Stamina", 130, nil, nil, { { "Soul Dust", 1 } }, to = 150, kind = "alt", source = "Guide alternative: cheaper if 20 Soul Dust costs less than 80 Strange Dust" },
+    },
+})
