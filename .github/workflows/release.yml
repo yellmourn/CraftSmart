@@ -1,0 +1,62 @@
+# Publishes a GitHub release whenever the version in CraftSmart.toc changes.
+# Versions containing "alpha" or "beta" (e.g. 1.60.2-beta) are marked as pre-releases.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - CraftSmart.toc
+      - .github/workflows/release.yml
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read version
+        id: v
+        run: |
+          v=$(grep -m1 '^## Version:' CraftSmart.toc | sed 's/^## Version:[[:space:]]*//' | tr -d '\r')
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          if echo "$v" | grep -qiE 'alpha|beta'; then echo "pre=true" >> "$GITHUB_OUTPUT"; else echo "pre=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Check for an existing release
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.v.outputs.version }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build the addon zip
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          v="${{ steps.v.outputs.version }}"
+          mkdir -p build/CraftSmart
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'build' ./ build/CraftSmart/
+          cd build && zip -qr "CraftSmart-$v.zip" CraftSmart
+
+      - name: Release notes from CHANGELOG.md
+        if: steps.check.outputs.exists == 'false'
+        run: |
+          v="${{ steps.v.outputs.version }}"
+          awk -v ver="$v" '$0 == "## " ver {f=1; next} /^## / {if (f) exit} f' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "CraftSmart $v" > notes.md
+
+      - name: Publish the release
+        if: steps.check.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="${{ steps.v.outputs.version }}"
+          pre=""
+          [ "${{ steps.v.outputs.pre }}" = "true" ] && pre="--prerelease"
+          gh release create "v$v" "build/CraftSmart-$v.zip" --title "CraftSmart $v" --notes-file notes.md --target "$GITHUB_SHA" $pre
