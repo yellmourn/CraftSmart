@@ -23,9 +23,8 @@ ns:RegisterProfession({
         { 95, 100, "Patterned Bronze Bracers", 5, { { "Bronze Bar", 5 }, { "Coarse Grinding Stone", 2 } }, note = "Uses 10 of the Coarse Grinding Stones from 75 - keep the other 50." },
         { 100, 115, "Heavy Grinding Stone", 30, { { "Heavy Stone", 3 } }, note = "Keep all 30 for the Golden Scale Bracers at 185." },
         { 115, 126, "Patterned Bronze Bracers", 11, { { "Bronze Bar", 5 }, { "Coarse Grinding Stone", 2 } } },
-        { 126, 136, "Silvered Bronze Boots", 10, { { "Bronze Bar", 6 }, { "Silver Bar", 1 }, { "Coarse Grinding Stone", 2 } }, group = "b125", option = "Silvered Bronze Boots + Gauntlets", note = "Uses 20 of the Coarse Grinding Stones you kept." },
-        { 136, 140, "Silvered Bronze Gauntlets", 4, { { "Bronze Bar", 8 }, { "Silver Bar", 1 }, { "Coarse Grinding Stone", 2 } }, group = "b125", option = "Silvered Bronze Boots + Gauntlets", note = "Uses the last 8 Coarse Grinding Stones." },
-        { 126, 140, "Bronze Warhammer", 14, { { "Bronze Bar", 8 }, { "Strong Flux", 1, v = 1 }, { "Medium Leather", 1 } }, group = "b125", note = "Use if Silver Bar is expensive. Strong Flux: the Blacksmithing Supply vendor next to the trainer." },
+        { 126, 136, "Silvered Bronze Boots", 10, { { "Bronze Bar", 6 }, { "Silver Bar", 1 }, { "Coarse Grinding Stone", 2 } }, note = "Uses 20 of the Coarse Grinding Stones you kept." },
+        { 136, 140, "Silvered Bronze Gauntlets", 4, { { "Bronze Bar", 8 }, { "Silver Bar", 1 }, { "Coarse Grinding Stone", 2 } }, note = "Uses the last 8 Coarse Grinding Stones." },
         { 140, 175, "Green Iron Bracers", 40, { { "Iron Bar", 6 }, { "Green Dye", 1, v = 1 } }, note = "Only the Expert trainers teach it - learn Expert Blacksmithing there too, or you get no points above 150. Green Dye: Tamar (Orgrimmar) or Bombus Finespindle (Ironforge)." },
         { 175, 180, "Solid Grinding Stone", 8, { { "Solid Stone", 4 } }, note = "Keep them for 210." },
         { 180, 185, "Solid Sharpening Stone", 28, { { "Solid Stone", 1 } }, note = "Green - not at 185 after these? Make a few more." },
@@ -42,10 +41,10 @@ ns:RegisterProfession({
         { 245, 270, "Imperial Plate Bracers", 27, { { "Thorium Bar", 20 }, { "Star Ruby", 1 } }, untested = true, note = "The quest needs 20 Thorium Bar." },
         { 270, 290, "Imperial Plate Boots", 20, { { "Thorium Bar", 34 }, { "Star Ruby", 1 }, { "Aquamarine", 1 } }, group = "b270", option = "Imperial Plate (quest plans)", untested = true, note = "The quest needs 40 Thorium Bar. 270-300 is based on game data only." },
         { 290, 300, "Imperial Plate Leggings", 10, { { "Thorium Bar", 44 }, { "Star Ruby", 2 } }, group = "b270", option = "Imperial Plate (quest plans)", untested = true, note = "The quest needs 60 Thorium Bar." },
-        { 270, 290, "Radiant Boots", 22, { { "Thorium Bar", 14 }, { "Heart of Fire", 4 } }, group = "b270", option = "Radiant Boots + Leggings (world-drop plans)", untested = true, note = "Usually the cheapest way to 300 if you can buy both plans on the Auction House." },
+        { 270, 290, "Radiant Boots", 22, { { "Thorium Bar", 14 }, { "Heart of Fire", 4 } }, group = "b270", option = "Radiant Boots + Leggings (world-drop plans)", untested = true },
         { 290, 300, "Radiant Leggings", 10, { { "Thorium Bar", 20 }, { "Heart of Fire", 4 } }, group = "b270", option = "Radiant Boots + Leggings (world-drop plans)", untested = true },
         { 270, 275, "Imperial Plate Bracers", 11, { { "Thorium Bar", 20 }, { "Star Ruby", 1 } }, group = "b270", option = "Thorium Leggings (world-drop plans)", untested = true },
-        { 275, 300, "Thorium Leggings", 27, { { "Thorium Bar", 26 }, { "Red Power Crystal", 4 } }, group = "b270", option = "Thorium Leggings (world-drop plans)", untested = true, note = "Plans: Thorium Leggings is a world drop, learned at 275." },
+        { 275, 300, "Thorium Leggings", 27, { { "Thorium Bar", 26 }, { "Red Power Crystal", 4 } }, group = "b270", option = "Thorium Leggings (world-drop plans)", untested = true, note = "Plans: Thorium Leggings is a world drop, learned at 275. Usually the cheapest way to 300 if you can buy them on the Auction House." },
     },
     -- world-drop plans the guide lists as 240-255 alternatives (reagents fill in from
     -- the game once you open Blacksmithing with the plans learned)
@@ -54,6 +53,8 @@ ns:RegisterProfession({
         { "Dazzling Mithril Rapier", 245, nil, 255, { { "Mithril Bar", 14 }, { "Aquamarine", 1 }, { "Lesser Moonstone", 2 }, { "Moss Agate", 2 }, { "Solid Grinding Stone", 1 }, { "Mageweave Cloth", 2 } }, kind = "alt", source = "Guide alternative 245-255 (world-drop plans), 21x" },
         { "Runed Mithril Hammer", 245, nil, 255, { { "Mithril Bar", 18 }, { "Core of Earth", 2 }, { "Solid Grinding Stone", 1 }, { "Thick Leather", 4 } }, kind = "alt", source = "Guide alternative 245-255 (world-drop plans), 15x" },
         { "Thorium Belt", 245, nil, 255, { { "Thorium Bar", 12 }, { "Red Power Crystal", 4 } }, kind = "alt", source = "Guide alternative 245-255 (world-drop plans), 16x" },
+        { "Thorium Boots", 255, nil, 270, { { "Thorium Bar", 20 }, { "Rugged Leather", 8 }, { "Green Power Crystal", 4 } }, kind = "alt", source = "Guide alternative 255-270 below level 50 (world-drop plans), 15x" },
+        { "Thorium Helm", 255, nil, 270, { { "Thorium Bar", 24 }, { "Star Ruby", 1 }, { "Yellow Power Crystal", 4 } }, kind = "alt", source = "Guide alternative 255-270 below level 50 (world-drop plans), 15x" },
         { "Thorium Bracers", 245, nil, 255, { { "Thorium Bar", 12 }, { "Blue Power Crystal", 4 } }, kind = "alt", source = "Guide alternative 245-255 (world-drop plans), 12x" },
     },
 })

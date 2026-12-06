@@ -2181,6 +2181,8 @@ ns.recipeIDs = {
     ["yellowrocketcluster"]=1319162,
 }
 ns.itemIDs = {
+    ["Green Power Crystal"]=11185,
+    ["Yellow Power Crystal"]=11188,
     ["Sharp Claw"]=5635,
     ["Refreshing Spring Water"]=159,
     ["Raw Nightfin Snapper"]=13759,

@@ -899,4 +899,10 @@ L["Guide alternative 235-240, 11x"] = "Альтернатива из гайда 
 L["Guide alternative 245-255 (world-drop plans), 21x"] = "Альтернатива из гайда 245-255 (чертежи из случайной добычи), 21x"
 L["Guide alternative 245-255 (world-drop plans), 15x"] = "Альтернатива из гайда 245-255 (чертежи из случайной добычи), 15x"
 L["Guide alternative 245-255 (world-drop plans), 12x"] = "Альтернатива из гайда 245-255 (чертежи из случайной добычи), 12x"
+L["Keep all 27 for dynamite."] = "Оставьте все 27 для динамита."
+L["Make these until 105 - you might need a few more or fewer, depending on the dynamite."] = "Делайте до 105 – в зависимости от динамита может понадобиться чуть больше или меньше."
+L["Guide alternative 255-270 below level 50 (world-drop plans), 15x"] = "Альтернатива из гайда 255-270 ниже 50 уровня (чертежи – мировая добыча), 15x"
+L["Guide alternative 125-150 without the formula, 25x"] = "Альтернатива из гайда 125-150 без формулы, 25x"
+L["Keep all 94 oils - the Elixirs of Greater Defense at 265 need them."] = "Оставьте все 94 масла — они нужны для Elixir of Greater Defense на 265."
+L["Plans: Thorium Leggings is a world drop, learned at 275. Usually the cheapest way to 300 if you can buy them on the Auction House."] = "Чертёж: Thorium Leggings – мировая добыча, изучается на 275. Обычно самый дешёвый путь до 300, если чертёж есть на аукционе."
 ns:AddLocale("ruRU", L)

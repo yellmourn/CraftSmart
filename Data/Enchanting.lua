@@ -48,5 +48,6 @@ ns:RegisterProfession({
     },
     candidates = {
         { "Enchant Bracer - Lesser Stamina", 130, nil, nil, { { "Soul Dust", 1 } }, to = 150, kind = "alt", source = "Guide alternative: cheaper if 20 Soul Dust costs less than 80 Strange Dust" },
+        { "Enchant Boots - Minor Stamina", 125, nil, 150, { { "Strange Dust", 4 } }, kind = "alt", source = "Guide alternative 125-150 without the formula, 25x" },
     },
 })

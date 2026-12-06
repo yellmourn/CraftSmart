@@ -1,5 +1,9 @@
 # CraftSmart Changelog
 
+## 1.60.1m
+
+- Guides updated to the latest wow-professions.com routes (Alchemy, Blacksmithing, Enchanting, Engineering).
+
 ## 1.60.1l
 
 - Guides updated to the latest wow-professions.com routes (Alchemy, Blacksmithing, Enchanting, Engineering, First Aid, Leatherworking, Tailoring).

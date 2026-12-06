@@ -33,10 +33,9 @@ ns:RegisterProfession({
         { 195, 225, "Nature Protection Potion", 36, { { "Liferoot", 1 }, { "Stranglekelp", 1 }, { "Leaded Vial", 1, v = 1 } }, note = "Recipe is bind on pickup - buy it on this character." },
         { 225, 235, "Nature Protection Potion", 31, { { "Liferoot", 1 }, { "Stranglekelp", 1 }, { "Leaded Vial", 1, v = 1 } }, untested = true, green = 230, note = "Green from 230, so you might need a few more." },
         { 235, 250, "Elixir of Greater Intellect", 15, { { "Blindweed", 1 }, { "Khadgar's Whisker", 1 }, { "Crystal Vial", 1, v = 1 } }, untested = true },
-        { 250, 260, "Stonescale Oil", 47, { { "Stonescale Eel", 1 }, { "Leaded Vial", 1, v = 1 } }, yield = 2, untested = true, note = "Keep all 94 oils - the Elixirs of Greater Defense at 265 need them. If Stonescale Eel is expensive, skip this and make about 21 more Elixirs of Greater Intellect to 265, then Superior Mana Potions." },
+        { 250, 260, "Stonescale Oil", 47, { { "Stonescale Eel", 1 }, { "Leaded Vial", 1, v = 1 } }, yield = 2, untested = true, note = "Keep all 94 oils - the Elixirs of Greater Defense at 265 need them." },
         { 260, 265, "Elixir of Greater Intellect", 12, { { "Blindweed", 1 }, { "Khadgar's Whisker", 1 }, { "Crystal Vial", 1, v = 1 } }, untested = true },
         { 265, 300, "Elixir of Greater Defense", 44, { { "Stonescale Oil", 2 }, { "Sungrass", 1 }, { "Crystal Vial", 1, v = 1 } }, group = "a265", untested = true, note = "Recipe: Elixir of Superior Defense - Kor'geld (Orgrimmar) or Soolie Berryfizz (Ironforge). Uses the 94 Stonescale Oil from 250-260." },
-        { 265, 300, "Superior Mana Potion", 55, { { "Sungrass", 2 }, { "Blindweed", 2 }, { "Crystal Vial", 1, v = 1 } }, group = "a265", untested = true, note = "Use if Stonescale Oil is expensive. Recipe: Algernon (Undercity) or Ulthir (Darnassus)." },
         { 265, 300, "Draught of Detect Demon", 55, { { "Gromsblood", 2 }, { "Crystal Vial", 1, v = 1 } }, group = "a265", untested = true, yellow = 265, green = 285, grey = 305, note = "Trainer recipe, no recipe to buy. Not in the wow-professions guide; route planners using Forever's game data use it. Green from 285, so the count is an estimate." },
     },
     -- Extra recipes from the guide's "Recipes from the Auction House / Vendors" tables
