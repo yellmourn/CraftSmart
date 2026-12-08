@@ -1,5 +1,11 @@
 # CraftSmart Changelog
 
+## 1.60.1n
+
+- New addon description, and the addon now shows under the "Smart Addons" category.
+- Engineering guide updated to the latest wow-professions.com route.
+- Added missing recipes from Wowhead (Greater Mender's Potion, Orcish War Leggings, Mooncloth Boots, Incense Candle, Camp Chair, Fish Bowl) and reagents for the camp blueprints.
+
 ## 1.60.1m
 
 - Guides updated to the latest wow-professions.com routes (Alchemy, Blacksmithing, Enchanting, Engineering).

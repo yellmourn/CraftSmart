@@ -855,4 +855,13 @@ ns.recipeLearnAt = {
         ["Molten Foundry"] = 300,
         ["Smelt Heavy Thorium"] = 300,
     },
+    Herbalism = {
+        ["Incense Candle"] = 20,
+    },
+    Skinning = {
+        ["Camp Chair"] = 20,
+    },
+    Fishing = {
+        ["Fish Bowl"] = 20,
+    },
 }

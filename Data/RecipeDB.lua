@@ -224,6 +224,7 @@ ns.rdbVendors = {
 
 ns.recipeDB = {
     Alchemy = {
+        ["Greater Mender's Potion"]={180,"Quest: Badlands Reagent Run II",new=1},
         ["Elixir of Minor Agility"]={50,"W"},
         ["Swiftness Potion"]={60,"W"},
         ["Minor Magic Resistance Potion"]={110,"W"},
@@ -354,6 +355,7 @@ ns.recipeDB = {
         ["Draught of Water Walking"]={180,"Zone Drop: Mount Hyjal",new=1},
     },
     Blacksmithing = {
+        ["Orcish War Leggings"]={205,"Quest: The Old Ways (Horde) / Vendor: Sumi (Orgrimmar)"},
         ["Runed Copper Breastplate"]={55,"W"},
         ["Silvered Bronze Shoulders"]={100,"W"},
         ["Deadly Bronze Poniard"]={100,"W"},
@@ -1352,6 +1354,7 @@ ns.recipeDB = {
         ["Broodwatcher's Treaders"]={295,{191},rep="Cenarion Circle - Honored",new=1},
     },
     Tailoring = {
+        ["Mooncloth Boots"]={285,"Quest: Sacred Cloth"},
         ["Red Linen Robe"]={25,"W"},
         ["Gray Woolen Robe"]={80,"W"},
         ["Green Woolen Bag"]={75,"W"},

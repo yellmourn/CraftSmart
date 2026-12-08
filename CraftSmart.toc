@@ -1,20 +1,21 @@
 ## Interface: 16001
 ## Title: CraftSmart |cff8fd14f(Forever)|r
-## Notes: Profession leveling guide, crafting window and craft queue for WoW: Forever, with an Auction House shopping list and TSM support.
-## Notes-deDE: Leitfaden zum Leveln von Berufen, Herstellungsfenster und Herstellungs-Warteschlange für WoW: Forever, mit Auktionshaus-Einkaufsliste und TSM-Unterstützung.
-## Notes-esES: Guía para subir profesiones, ventana de fabricación y cola de fabricación para WoW: Forever, con lista de compra para la casa de subastas y soporte para TSM.
-## Notes-esMX: Guía para subir profesiones, ventana de fabricación y cola de fabricación para WoW: Forever, con lista de compra para la casa de subastas y soporte para TSM.
-## Notes-frFR: Guide de progression des métiers, fenêtre et file de fabrication pour WoW: Forever, avec liste d'achats pour l'hôtel des ventes et prise en charge de TSM.
-## Notes-itIT: Guida per livellare le professioni, finestra e coda di creazione per WoW: Forever, con lista della spesa per la casa d'aste e supporto a TSM.
-## Notes-ptBR: Guia para evoluir profissões, janela e fila de criação para WoW: Forever, com lista de compras da casa de leilões e suporte ao TSM.
-## Notes-ruRU: Руководство по прокачке профессий, окно и очередь создания для WoW: Forever, со списком покупок для аукциона и поддержкой TSM.
-## Notes-zhCN: WoW: Forever专业升级指南、制作窗口和制作队列，附带拍卖行购物清单并支持TSM。
-## Notes-zhTW: WoW: Forever專業升級指南、製作視窗與製作佇列，附帶拍賣場購物清單並支援TSM。
-## Notes-koKR: WoW: Forever 전문기술 레벨업 가이드, 제작 창과 제작 대기열. 경매장 쇼핑 목록과 TSM 지원 포함.
+## Notes: Step-by-step profession leveling guides, shopping lists, and crafting profits.
+## Notes-deDE: Schritt-für-Schritt-Leitfäden für Berufe, Einkaufslisten und Herstellungsgewinne.
+## Notes-esES: Guías paso a paso para subir profesiones, listas de compra y beneficios de fabricación.
+## Notes-esMX: Guías paso a paso para subir profesiones, listas de compra y beneficios de fabricación.
+## Notes-frFR: Guides de progression des métiers étape par étape, listes d'achats et profits d'artisanat.
+## Notes-itIT: Guide passo passo per le professioni, liste della spesa e profitti di creazione.
+## Notes-ptBR: Guias passo a passo para evoluir profissões, listas de compras e lucros de criação.
+## Notes-ruRU: Пошаговые руководства по прокачке профессий, списки покупок и прибыль от крафта.
+## Notes-zhCN: 分步专业升级指南、购物清单和制作利润。
+## Notes-zhTW: 逐步專業升級指南、購物清單與製作利潤。
+## Notes-koKR: 단계별 전문기술 레벨업 가이드, 쇼핑 목록과 제작 수익.
 ## Author: Yellmourn
-## Version: 1.60.1m
+## Version: 1.60.1n
 ## IconTexture: Interface\AddOns\CraftSmart\Media\CraftSmartIcon
-## Category: Professions
+## Category: Smart Addons
+## X-Category: Smart Addons
 ## SavedVariables: CraftSmartDB
 ## SavedVariablesPerCharacter: CraftSmartCharDB
 ## OptionalDeps: TradeSkillMaster, Auctionator, LibDataBroker-1.1, LibDBIcon-1.0
