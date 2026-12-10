@@ -4,7 +4,7 @@ local ADDON, ns = ...
 local L = ns.L
 _G.CraftSmart = ns
 
-ns.version = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "1.60.1n"
+ns.version = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "1.60.1o"
 ns.professions, ns.order, ns.bySkillLine, ns.byName, ns.VENDOR, ns.VENDOR_ID = {}, {}, {}, {}, {}, {}
 ns.live = {}          -- [profKey][normName] = recipeInfo snapshot from the open profession window
 ns.loading = {}
@@ -349,15 +349,35 @@ end
 -- Names in the game's language. CraftSmart's data uses English names; these
 -- turn them into what the game shows (recipe spell name, item name) via their IDs.
 local englishLocale = (GetLocale and (GetLocale() == "enUS" or GetLocale() == "enGB")) or not GetLocale
-function ns:RecipeSpellID(name)
-    return name and self.recipeIDs and self.recipeIDs[norm(name)]
+-- recipeIDs has one table per profession, so the same name can mean a different
+-- spell in two professions (Radiant Gloves). prof: profession table or key; without
+-- one, the profession shown in the window is tried first, then every other one.
+local recipeOrder = { "Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring",
+    "Cooking", "FirstAid", "Mining", "Herbalism", "Skinning", "Fishing" }
+function ns:RecipeSpellID(name, prof)
+    local ids = self.recipeIDs
+    if not name or not ids then return nil end
+    local k = norm(name)
+    local pk = type(prof) == "table" and prof.key or prof
+    if not pk and self.char and self.char.skills and self.professions and self.order then
+        local p = self:GetSelectedProf()
+        pk = p and p.key
+    end
+    local id = pk and ids[pk] and ids[pk][k]
+    if id then return id end
+    for _, key in ipairs(recipeOrder) do
+        id = ids[key] and ids[key][k]
+        if id then return id end
+    end
 end
 
 -- spell ID -> normalized English name (for recognising the game's recipes)
 function ns:RecipeKeyForID(id)
     if not self.recipeByID then
         self.recipeByID = {}
-        for k, sid in pairs(self.recipeIDs or {}) do self.recipeByID[sid] = k end
+        for _, t in pairs(self.recipeIDs or {}) do
+            for k, sid in pairs(t) do self.recipeByID[sid] = k end
+        end
     end
     return id and self.recipeByID[id]
 end
@@ -381,11 +401,11 @@ function ns:EnglishRecipeName(k)
 end
 
 local spellNameCache = {}
-function ns:RN(name)
+function ns:RN(name, prof)
     if not name or englishLocale then return name end
-    local c = spellNameCache[name]
+    local id = self:RecipeSpellID(name, prof)
+    local c = spellNameCache[id or name]
     if c then return c end
-    local id = self:RecipeSpellID(name)
     if not id and self.itemIDs and self.itemIDs[name] then return self:IN(name) end -- books (Expert Cookbook)
     local loc
     if id then
@@ -398,7 +418,7 @@ function ns:RN(name)
             if ok and type(n) == "string" and n ~= "" then loc = n end
         end
     end
-    if loc then spellNameCache[name] = loc end
+    if loc then spellNameCache[id or name] = loc end
     return loc or name
 end
 
@@ -778,7 +798,7 @@ function ns:GetStepReagents(prof, s)
         out[i] = { name = r.name, id = self:ResolveItemID(r.name), qty = r.qty, vendor = r.vendor }
     end
     if #out == 0 then
-        local st, y = self:StaticReagents(s.recipe)
+        local st, y = self:StaticReagents(s.recipe, prof)
         if st then return st, y or s.yield, false end
     end
     return out, s.yield, false
@@ -786,8 +806,8 @@ end
 
 -- reagents for any recipe from Data\Reagents.lua (wowhead.com/forever), by its spell ID,
 -- so recipes you haven't learned (or of professions you don't have) show what they need
-function ns:StaticReagents(name)
-    local id = self:RecipeSpellID(name)
+function ns:StaticReagents(name, prof)
+    local id = self:RecipeSpellID(name, prof)
     local e = id and self.recipeReagents and self.recipeReagents[id]
     if not e then return nil end
     local out = {}

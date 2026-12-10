@@ -30,7 +30,7 @@ ns:RegisterProfession({
         { 210, 225, "Heavy Silk Bandage", 42, { { "Silk Cloth", 2 } }, group = "f210", note = "Use if you can't get Mageweave." },
         { 225, 240, "Mageweave Bandage", 29, { { "Mageweave Cloth", 1 } } },
         { 240, 260, "Heavy Mageweave Bandage", 30, { { "Mageweave Cloth", 2 } }, untested = true },
-        { 260, 290, "Runecloth Bandage", 47, { { "Runecloth", 1 } }, group = "f260", option = "Bandages", untested = true },
+        { 260, 290, "Runecloth Bandage", 47, { { "Runecloth", 1 } }, group = "f260", option = "Bandages", untested = true, note = "Mageweave Cloth left over? You can keep making Heavy Mageweave Bandages until 270." },
         { 290, 300, "Heavy Runecloth Bandage", 12, { { "Runecloth", 2 } }, group = "f260", option = "Bandages", untested = true },
         { 260, 275, "Runecloth Bandage", 22, { { "Runecloth", 1 } }, group = "f260", option = "Healing potions", untested = true },
         { 275, 300, "Major Healing Potion", 30, { { "Golden Sansam", 1 }, { "Soothing Spices", 3, v = 1 }, { "Crystal Vial", 1, v = 1 } }, group = "f260", option = "Healing potions", untested = true, note = "Manual: Major Healing Potion - buy it on the Auction House if it's under 8g, otherwise from Pexmit (Mount Hyjal) for 8g. Horde can also get it from Ortak Lomgok (Elderwild, Mount Hyjal) for the quests Herbs for the Bruised and Weary and A Rest Without Pain." },

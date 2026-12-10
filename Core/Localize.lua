@@ -149,9 +149,11 @@ local function buildNames()
         if n ~= en then return n end
     end
     if ns.EnglishRecipeName then
-        for k in pairs(ns.recipeIDs or {}) do
-            local en = ns:EnglishRecipeName(k)
-            if en ~= k then add(en, recipe) end
+        for _, t in pairs(ns.recipeIDs or {}) do
+            for k in pairs(t) do
+                local en = ns:EnglishRecipeName(k)
+                if en ~= k then add(en, recipe) end
+            end
         end
     end
     table.sort(nameList, function(a, b) return #a[1] > #b[1] end)

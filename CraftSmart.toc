@@ -12,7 +12,7 @@
 ## Notes-zhTW: 逐步專業升級指南、購物清單與製作利潤。
 ## Notes-koKR: 단계별 전문기술 레벨업 가이드, 쇼핑 목록과 제작 수익.
 ## Author: Yellmourn
-## Version: 1.60.1n
+## Version: 1.60.1o
 ## IconTexture: Interface\AddOns\CraftSmart\Media\CraftSmartIcon
 ## Category: Smart Addons
 ## X-Category: Smart Addons

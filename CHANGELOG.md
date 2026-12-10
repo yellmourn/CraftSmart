@@ -1,5 +1,11 @@
 # CraftSmart Changelog
 
+## 1.60.1o
+
+- Guides updated to the latest wow-professions.com routes (Alchemy, Tailoring, Leatherworking, Enchanting, First Aid).
+- Reagents updated for the recipes made cheaper in the Dec 8 hotfix.
+- Recipes with the same name in two professions (Radiant Gloves, Gordok Ogre Suit) now show the right reagents.
+
 ## 1.60.1n
 
 - New addon description, and the addon now shows under the "Smart Addons" category.
