@@ -1,5 +1,10 @@
 # CraftSmart Changelog
 
+## 1.60.1p
+
+- Reagents updated for the Alchemy flask, elixir and potion changes from Dec 11.
+- Added the six new ritual component recipes (Blessed Moonwell Water, Dark Iron Brazier, Wisplight Lantern, Moongazer's Lens, Drums of Glory, Shroud of Stars).
+
 ## 1.60.1o
 
 - Guides updated to the latest wow-professions.com routes (Alchemy, Tailoring, Leatherworking, Enchanting, First Aid).

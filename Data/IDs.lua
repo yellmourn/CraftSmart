@@ -6,6 +6,7 @@ local _, ns = ...
 --   ns.itemIDs[English item name] = item ID
 ns.recipeIDs = {
     Alchemy = {
+        ["blessedmoonwellwater"]=1277779,
         ["greatermenderspotion"]=1251744,
         ["alchemistsstone"]=17632,
         ["alchemylaboratory"]=1263078,
@@ -188,6 +189,7 @@ ns.recipeIDs = {
         ["wildvinepotion"]=11458,
     },
     Blacksmithing = {
+        ["darkironbrazier"]=1277780,
         ["orcishwarleggings"]=9957,
         ["acolytesboots"]=1252255,
         ["acolyteschainbelt"]=1252265,
@@ -629,6 +631,7 @@ ns.recipeIDs = {
         ["wickedmithrilblade"]=9997,
     },
     Enchanting = {
+        ["wisplightlantern"]=1277781,
         ["arcaneforge"]=1263082,
         ["arcanesalvager"]=1263056,
         ["brilliantmanaoil"]=25130,
@@ -859,6 +862,7 @@ ns.recipeIDs = {
         ["wizardoil"]=25128,
     },
     Engineering = {
+        ["moongazerslens"]=1277782,
         ["960batterypack"]=1293088,
         ["accuratescope"]=3979,
         ["advancedtargetdummy"]=3965,
@@ -1114,6 +1118,7 @@ ns.recipeIDs = {
         ["yellowrocketcluster"]=1319162,
     },
     Leatherworking = {
+        ["drumsofglory"]=1277783,
         ["centaurhoofwarmers"]=1294289,
         ["azuregustwovenbelt"]=1301454,
         ["azuregustwovenboots"]=1301456,
@@ -1610,6 +1615,7 @@ ns.recipeIDs = {
         ["wolfsheadhelm"]=10621,
     },
     Tailoring = {
+        ["shroudofstars"]=1277784,
         ["moonclothboots"]=19435,
         ["admiralshat"]=12081,
         ["argentboots"]=23664,
@@ -2221,6 +2227,23 @@ ns.recipeIDs = {
 }
 
 ns.itemIDs = {
+    ["Peculiar Fungus"]=266138,
+    ["Incendius\' Fury"]=266139,
+    ["Scholomance Ritual Candle"]=266140,
+    ["Radiant Power Crystal"]=266141,
+    ["Smoldering Hide of the Beast"]=266142,
+    ["Hexxed Cloth"]=266143,
+    ["Delicate Arcanite Converter"]=16006,
+    ["Fused Wiring"]=7191,
+    ["Cured Rugged Hide"]=15407,
+    ["Nexus Crystal"]=20725,
+    ["Arcanite Bar"]=12360,
+    ["Dark Iron Bar"]=11371,
+    ["Black Lotus"]=13468,
+    ["Mooncloth"]=14342,
+    ["Arthas' Tears"]=8836,
+    ["Imbued Vial"]=18256,
+    ["Ghost Mushroom"]=8845,
     ["Green Power Crystal"]=11185,
     ["Yellow Power Crystal"]=11188,
     ["Sharp Claw"]=5635,

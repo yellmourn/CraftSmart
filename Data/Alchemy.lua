@@ -58,6 +58,6 @@ ns:RegisterProfession({
         { "Mageblood Elixir", 275, 290, 330, { { "Dreamfoil", 1 }, { "Plaguebloom", 2 }, { "Crystal Vial", 1, v = 1 } }, kind = "vendor", source = "Rin'wosho the Trader (Zandalar Revered), bind on pickup" },
         { "Living Action Potion", 285, 300, 340, { { "Icecap", 2 }, { "Mountain Silversage", 2 }, { "Heart of the Wild", 2 }, { "Crystal Vial", 1, v = 1 } }, kind = "vendor", source = "Rin'wosho the Trader (Zandalar Exalted), bind on pickup" },
         { "Major Troll's Blood Elixir", 290, 305, 345, { { "Gromsblood", 1 }, { "Plaguebloom", 2 }, { "Crystal Vial", 1, v = 1 } }, kind = "vendor", source = "Rin'wosho the Trader (Zandalar Honored), bind on pickup" },
-        { "Major Mana Potion", 295, 310, 350, { { "Dreamfoil", 3 }, { "Icecap", 2 }, { "Crystal Vial", 1, v = 1 } }, kind = "vendor", source = "Magnus Frostwake (Western Plaguelands), bind on pickup" },
+        { "Major Mana Potion", 295, 310, 350, { { "Dreamfoil", 2 }, { "Icecap", 1 }, { "Crystal Vial", 1, v = 1 } }, kind = "vendor", source = "Magnus Frostwake (Western Plaguelands), bind on pickup" },
     },
 })
