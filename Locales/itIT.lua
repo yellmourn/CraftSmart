@@ -917,4 +917,6 @@ L["Skip these if you're already at 260."] = "Saltale se sei già a 260."
 L["Uses the Dense Blasting Powder from 250. Each craft makes 200 shells to sell or give to a hunter."] = "Usa la Dense Blasting Powder di 250. Ogni creazione dà 200 proiettili da vendere o dare a un cacciatore."
 L["Mageweave Cloth left over? You can keep making Heavy Mageweave Bandages until 270."] = "Ti avanza Mageweave Cloth? Puoi continuare con le Heavy Mageweave Bandages fino a 270."
 L["A bit cheaper, but you have to travel for the pattern: Jun'ha (Hammerfall, Arathi Highlands) or Norvin Alderman (Dalaran, Alterac Mountains). It binds when picked up."] = "Un po' più economico, ma devi viaggiare per il modello: Jun'ha (Hammerfall, Arathi Highlands) o Norvin Alderman (Dalaran, Alterac Mountains). Si vincola alla raccolta."
+L["Greater Stoneshield Potion (Auction House recipe)"] = "Greater Stoneshield Potion (ricetta dalla casa d'aste)"
+L["Buy Recipe: Greater Stoneshield Potion on the Auction House. Saves 29 Sungrass."] = "Compra Recipe: Greater Stoneshield Potion alla casa d'aste. Risparmia 29 Sungrass."
 ns:AddLocale("itIT", L)

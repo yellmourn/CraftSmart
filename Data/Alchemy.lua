@@ -38,6 +38,8 @@ ns:RegisterProfession({
         { 260, 265, "Elixir of Greater Agility", 9, { { "Sungrass", 1 }, { "Goldthorn", 1 }, { "Crystal Vial", 1, v = 1 } }, untested = true },
         { 265, 300, "Elixir of Greater Defense", 44, { { "Stonescale Oil", 2 }, { "Sungrass", 1 }, { "Crystal Vial", 1, v = 1 } }, group = "a265", untested = true, note = "Recipe: Elixir of Superior Defense - Kor'geld (Orgrimmar) or Soolie Berryfizz (Ironforge). Uses the 94 Stonescale Oil from 250-260." },
         { 265, 300, "Draught of Detect Demon", 55, { { "Gromsblood", 2 }, { "Crystal Vial", 1, v = 1 } }, group = "a265", untested = true, yellow = 265, green = 285, grey = 305, note = "Trainer recipe, no recipe to buy. Not in the wow-professions guide; route planners using Forever's game data use it. Green from 285, so the count is an estimate." },
+        { 265, 280, "Elixir of Greater Defense", 15, { { "Stonescale Oil", 2 }, { "Sungrass", 1 }, { "Crystal Vial", 1, v = 1 } }, group = "a265", option = "Greater Stoneshield Potion (Auction House recipe)", untested = true },
+        { 280, 300, "Greater Stoneshield Potion", 21, { { "Stonescale Oil", 3 }, { "Thorium Ore", 1 }, { "Crystal Vial", 1, v = 1 } }, group = "a265", option = "Greater Stoneshield Potion (Auction House recipe)", untested = true, note = "Buy Recipe: Greater Stoneshield Potion on the Auction House. Saves 29 Sungrass." },
     },
     -- Extra recipes from the guide's "Recipes from the Auction House / Vendors" tables
     -- { "Recipe", learn, yellow, grey, reagents }

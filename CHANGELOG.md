@@ -1,5 +1,9 @@
 # CraftSmart Changelog
 
+## 1.60.1q
+
+- Alchemy guide: new Greater Stoneshield Potion option for 265-300.
+
 ## 1.60.1p
 
 - Reagents updated for the Alchemy flask, elixir and potion changes from Dec 11.

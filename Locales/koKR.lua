@@ -917,4 +917,6 @@ L["Skip these if you're already at 260."] = "이미 260면 건너뛰세요."
 L["Uses the Dense Blasting Powder from 250. Each craft makes 200 shells to sell or give to a hunter."] = "250에서 만든 Dense Blasting Powder를 씁니다. 한 번 만들 때마다 탄환 200발이 나오니 팔거나 사냥꾼에게 주세요."
 L["Mageweave Cloth left over? You can keep making Heavy Mageweave Bandages until 270."] = "Mageweave Cloth가 남았나요? 270까지 Heavy Mageweave Bandages를 계속 만들 수 있습니다."
 L["A bit cheaper, but you have to travel for the pattern: Jun'ha (Hammerfall, Arathi Highlands) or Norvin Alderman (Dalaran, Alterac Mountains). It binds when picked up."] = "조금 더 저렴하지만 도안을 사러 가야 합니다: Jun'ha (Hammerfall, Arathi Highlands) 또는 Norvin Alderman (Dalaran, Alterac Mountains). 획득 시 귀속됩니다."
+L["Greater Stoneshield Potion (Auction House recipe)"] = "Greater Stoneshield Potion (경매장 제조법)"
+L["Buy Recipe: Greater Stoneshield Potion on the Auction House. Saves 29 Sungrass."] = "경매장에서 Recipe: Greater Stoneshield Potion을 구매하세요. Sungrass 29개를 절약합니다."
 ns:AddLocale("koKR", L)

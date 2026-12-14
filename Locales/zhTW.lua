@@ -917,4 +917,6 @@ L["Skip these if you're already at 260."] = "如果已經到 260 就跳過。"
 L["Uses the Dense Blasting Powder from 250. Each craft makes 200 shells to sell or give to a hunter."] = "使用 250 做的 Dense Blasting Powder。每次製作得到 200 發子彈，可出售或送給獵人。"
 L["Mageweave Cloth left over? You can keep making Heavy Mageweave Bandages until 270."] = "還有剩餘的Mageweave Cloth？可以繼續做Heavy Mageweave Bandages到270。"
 L["A bit cheaper, but you have to travel for the pattern: Jun'ha (Hammerfall, Arathi Highlands) or Norvin Alderman (Dalaran, Alterac Mountains). It binds when picked up."] = "稍微便宜一些，但需要跑一趟買樣式：Jun'ha（Hammerfall，Arathi Highlands）或Norvin Alderman（Dalaran，Alterac Mountains）。拾取後綁定。"
+L["Greater Stoneshield Potion (Auction House recipe)"] = "Greater Stoneshield Potion（拍賣場配方）"
+L["Buy Recipe: Greater Stoneshield Potion on the Auction House. Saves 29 Sungrass."] = "在拍賣場購買Recipe: Greater Stoneshield Potion。可節省29個Sungrass。"
 ns:AddLocale("zhTW", L)
