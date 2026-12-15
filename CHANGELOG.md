@@ -1,5 +1,9 @@
 # CraftSmart Changelog
 
+## 1.60.1r
+
+- Fixed reagents for SAF-T Tabs, SAF-T Copper Bomb, Stealthman 52, Unsanctified Grenade, Skywall Souffle and Pincer Bites.
+
 ## 1.60.1q
 
 - Alchemy guide: new Greater Stoneshield Potion option for 265-300.
