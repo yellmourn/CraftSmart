@@ -1,5 +1,10 @@
 # CraftSmart Changelog
 
+## 1.60.1s
+
+- New "My list" in the shopping list: press + List to add any scope, recipe or skill range, then buy everything at once.
+- New "Up to skill..." scope: shop from your skill up to any skill you choose (for example 150 or 225).
+
 ## 1.60.1r
 
 - Fixed reagents for SAF-T Tabs, SAF-T Copper Bomb, Stealthman 52, Unsanctified Grenade, Skywall Souffle and Pincer Bites.

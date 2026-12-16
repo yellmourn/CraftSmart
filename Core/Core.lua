@@ -4,7 +4,7 @@ local ADDON, ns = ...
 local L = ns.L
 _G.CraftSmart = ns
 
-ns.version = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "1.60.1r"
+ns.version = (C_AddOns and C_AddOns.GetAddOnMetadata and C_AddOns.GetAddOnMetadata(ADDON, "Version")) or "1.60.1s"
 ns.professions, ns.order, ns.bySkillLine, ns.byName, ns.VENDOR, ns.VENDOR_ID = {}, {}, {}, {}, {}, {}
 ns.live = {}          -- [profKey][normName] = recipeInfo snapshot from the open profession window
 ns.loading = {}
@@ -111,7 +111,7 @@ function ns:InitDB()
     end
     self.char = defaults(CraftSmartCharDB, {
         choices = {}, optional = {}, skills = {}, sel = {}, excluded = {},
-        learned = {}, known = {}, collapsed = {}, queue = {}, rightView = "shop",
+        learned = {}, known = {}, collapsed = {}, queue = {}, rightView = "shop", myList = {}, shopTarget = {},
         selected = nil, shopMode = "tier", ahProf = "ALL", leftMode = "route", subtractResale = false,
         craftIntermediates = true, autoShow = true, layout = "side", sideOpen = true, showShop = true,
         ahPanel = true, tooltip = true, marks = true,

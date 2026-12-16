@@ -24,6 +24,10 @@ local function CreateShopRow(parent)
 
     row:SetScript("OnClick", function(self, button)
         local d = self.data
+        if d and d.kind == "entry" then
+            if button == "RightButton" then ns:RemoveFromList(d.entry) end
+            return
+        end
         if not d or d.kind == "craft" then return end
         if button == "RightButton" then
             ns:ToggleExcluded(d)
@@ -33,7 +37,7 @@ local function CreateShopRow(parent)
             local link = select(2, C_Item.GetItemInfo(d.id))
             if link then ChatEdit_InsertLink(link) end
         else
-            self.panel.lastIndex = self.index
+            self.panel.lastIndex = self.index - (self.panel.rowOffset or 0)
             ns:SearchAH(d)
         end
     end)
@@ -41,6 +45,17 @@ local function CreateShopRow(parent)
         local d = self.data
         if not d then return end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        if d.kind == "entry" then
+            GameTooltip:SetText(L["My list"], 1, 1, 1)
+            GameTooltip:AddLine(ns:ListEntryText(d.entry), 1, 0.82, 0, true)
+            if d.entry.kind == "range" then
+                GameTooltip:AddLine(L["Every guide step from your current skill up to this skill. It shrinks as you level."], 0.8, 0.8, 0.8, true)
+            end
+            GameTooltip:AddLine(" ")
+            GameTooltip:AddLine(L["Right-click: remove from My list"], 0.6, 0.6, 0.6)
+            GameTooltip:Show()
+            return
+        end
         if d.kind == "craft" then
             GameTooltip:SetText(ns:IN(d.name, d.id) or "?")
             GameTooltip:AddLine((L["Craft %d extra (%s) - their reagents are already in this list."]):format(d.crafts, ns:RN(d.recipe)), 1, 1, 1, true)
@@ -89,7 +104,16 @@ end
 local function UpdateShopRow(row, d, i)
     row.data, row.index = d, i
     row.sel:Hide()
-    row.cur:SetShown(d.kind ~= "craft" and row.panel.lastIndex == i)
+    row.cur:SetShown(d.kind ~= "craft" and d.kind ~= "entry" and row.panel.lastIndex == i - (row.panel.rowOffset or 0))
+    if d.kind == "entry" then
+        local prof = d.entry.prof and ns.professions[d.entry.prof]
+        row.icon:SetTexture((prof and prof.icon) or (d.entry.id and C_Item.GetItemIconByID(d.entry.id)) or "Interface\\Icons\\INV_Misc_Note_01")
+        row.icon:SetDesaturated(false)
+        row.name:SetText("|cffffd100" .. ns:ListEntryText(d.entry) .. "|r")
+        row.count:SetText("")
+        row.price:SetText("")
+        return
+    end
     if d.kind == "craft" then
         row.icon:SetTexture("Interface\\Icons\\INV_Misc_Gear_01")
         row.icon:SetDesaturated(false)
@@ -191,7 +215,15 @@ end
 
 -- one line under the header saying what the list covers right now
 local function ScopeText(p, mode, profs, sel)
-    if mode == "step" then
+    if mode == "list" then
+        local n = #ns:MyList()
+        return n == 0 and L["Nothing added yet"] or (L["%d thing(s) added - right-click one to remove it"]):format(n)
+    elseif mode == "range" then
+        if #profs == 1 then
+            return (L["From skill |cffffffff%d|r up to:"]):format(ns:GetSkill(profs[1]))
+        end
+        return L["Each profession up to its own target:"]
+    elseif mode == "step" then
         if not sel then return "Select a recipe on the left, then press Shop." end
         local n = (sel == ns.shopQtyFor and ns.shopQtyN) or ns:RemainingCrafts(sel, ns:GetSkill(profs[1]))
         return (L["For: |cffffffff%s|r x%d"]):format(ns:RN(sel.recipe), n)
@@ -257,8 +289,65 @@ function ns:CreateShopPanel(parent, isAH)
     end, UpdateShopRow)
     p.scope = ns.Font(p, "GameFontNormalSmall")
     p.scope:SetPoint("TOPLEFT", 10, isAH and -54 or -32)
-    p.scope:SetPoint("RIGHT", -10, 0)
     p.scope:SetWordWrap(false)
+
+    -- "+ List" (or "Clear" in My list) at the right end of the scope line
+    p.addBtn = ns.Button(p, L["+ List"], 54, 18, function()
+        local mode = ns.char.shopMode or "tier"
+        if mode == "list" then
+            if #ns:MyList() == 0 then return end
+            StaticPopup_Show("CRAFTSMART_CLEAR_LIST")
+        else
+            ns:AddScopeToList(p.shownProfs or p:Profs(), mode, ns:SelectedStep(ns:GetSelectedProf()))
+        end
+    end)
+    p.addBtn:SetPoint("TOPRIGHT", -8, isAH and -50 or -28)
+    p.addBtn:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        if (ns.char.shopMode or "tier") == "list" then
+            GameTooltip:SetText(L["Clear My list"], 1, 1, 1)
+            GameTooltip:AddLine(L["Removes everything you added. Right-click a line to remove just that one."], nil, nil, nil, true)
+        else
+            GameTooltip:SetText(L["Add to My list"], 1, 1, 1)
+            GameTooltip:AddLine(L["Adds what this list shows now to My list, so you can buy everything from several scopes, recipes and professions in one go. Pick My list in the menu above to see it."], nil, nil, nil, true)
+        end
+        GameTooltip:Show()
+    end)
+    p.addBtn:SetScript("OnLeave", GameTooltip_Hide)
+
+    -- target skill for "Up to skill..."
+    p.target = CreateFrame("EditBox", nil, p, "InputBoxTemplate")
+    p.target:SetSize(34, 18)
+    p.target:SetPoint("RIGHT", p.addBtn, "LEFT", -6, 0)
+    p.target:SetAutoFocus(false)
+    p.target:SetNumeric(true)
+    p.target:SetMaxLetters(3)
+    p.target:SetJustifyH("CENTER")
+    local function applyTarget(self)
+        self:ClearFocus()   -- OnEditFocusLost applies it
+    end
+    p.target:SetScript("OnEnterPressed", applyTarget)
+    p.target:SetScript("OnEscapePressed", function(self) self.cancel = true self:ClearFocus() end)
+    p.target:SetScript("OnEditFocusLost", function(self)
+        if self.cancel then self.cancel = nil p:Refresh() return end
+        local n = tonumber(self:GetText())
+        if n then for _, prof in ipairs(p.shownProfs or p:Profs()) do ns:SetShopTarget(prof, n) end end
+    end)
+    p.target:EnableMouseWheel(true)
+    p.target:SetScript("OnMouseWheel", function(self, delta)
+        local profs = p.shownProfs or p:Profs()
+        local cur = tonumber(self:GetText()) or 150
+        local n = delta > 0 and cur + 5 or cur - 5
+        for _, prof in ipairs(profs) do ns:SetShopTarget(prof, n) end
+    end)
+    p.target:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:SetText(L["Skill to reach"], 1, 1, 1)
+        GameTooltip:AddLine(L["Type a skill (1-300) and press Enter, or use the mouse wheel. The list shows every guide step from your skill up to it - for example 150 or 225 for Legacy points on an alt."], nil, nil, nil, true)
+        GameTooltip:Show()
+    end)
+    p.target:SetScript("OnLeave", GameTooltip_Hide)
+    p.scope:SetPoint("RIGHT", p.target, "LEFT", -8, 0)
     p.list.sf:SetPoint("TOPLEFT", 6, isAH and -68 or -46)
     p.list.sf:SetPoint("BOTTOMRIGHT", -26, isAH and 116 or 100)
     if isAH then
@@ -377,12 +466,18 @@ function ns:CreateShopPanel(parent, isAH)
     function p:Refresh()
         local profs = self:Profs()
         local mode = ns.char.shopMode or "tier"
+        if not ns.SHOP_MODE_LABELS[mode] then mode = "tier" ns.char.shopMode = mode end
         if mode == "queue" then profs = ns:QueueProfessions() end
         local sel = ns:SelectedStep(ns:GetSelectedProf())
         if mode == "step" and self.isAH then profs = { ns:GetSelectedProf() } end
+        self.shownProfs = profs
         local rows, extra, totals = ns:ComputeShopping(profs, mode, sel)
         self.rows = rows
         local data = {}
+        if mode == "list" then
+            for _, e in ipairs(ns:MyList()) do data[#data + 1] = { kind = "entry", entry = e } end
+        end
+        self.rowOffset = #data
         for _, r in ipairs(rows) do data[#data + 1] = r end
         for _, x in ipairs(extra) do data[#data + 1] = x end
         self.list:SetData(data)
@@ -401,8 +496,25 @@ function ns:CreateShopPanel(parent, isAH)
         end
         self.scope:SetText(ScopeText(self, mode, profs, sel))
 
+        -- scope-line widgets
+        self.addBtn:SetText(mode == "list" and L["Clear"] or L["+ List"])
+        self.addBtn:SetEnabled(mode ~= "list" or #ns:MyList() > 0)
+        self.target:SetShown(mode == "range")
+        if mode == "range" and not self.target:HasFocus() then
+            self.target:SetText(profs[1] and tostring(ns:ShopTarget(profs[1])) or "")
+        end
+        if mode == "list" then
+            local names = {}
+            for _, e in ipairs(ns:MyList()) do
+                local pr = e.prof and ns.professions[e.prof]
+                if pr and not names[pr.name] then names[pr.name] = true names[#names + 1] = pr.name end
+            end
+            self.listName = #names > 0 and table.concat(names, " + ") or L["My list"]
+        end
+
         if #data == 0 then
-            if mode == "queue" then self.empty:SetText(L["The craft queue is empty, or you already have everything it needs."])
+            if mode == "list" then self.empty:SetText(L["My list is empty.\nPick a scope in the menu above (a skill range, a recipe, your queue...) and press + List. Add as many as you like, then come back here to buy everything at once."])
+            elseif mode == "queue" then self.empty:SetText(L["The craft queue is empty, or you already have everything it needs."])
             elseif mode == "step" then self.empty:SetText(sel and L["You have everything for this recipe - nothing to buy."] or L["Select a recipe on the left, then press Shop (next to Queue) to see what it needs."])
             elseif mode == "tracked" then self.empty:SetText(L["No tracked items.\nAlt-click an item in any shopping list to track how many you have."])
             else self.empty:SetText(L["Nothing to buy for this scope.\nYou're all set!"]) end
@@ -434,3 +546,11 @@ function ns:CreateShopPanel(parent, isAH)
 
     return p
 end
+
+StaticPopupDialogs["CRAFTSMART_CLEAR_LIST"] = {
+    text = L["Clear everything from your CraftSmart shopping list (My list)?"],
+    button1 = YES or "Yes",
+    button2 = NO or "No",
+    OnAccept = function() ns:ClearList() end,
+    timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
+}

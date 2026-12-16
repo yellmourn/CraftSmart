@@ -2,10 +2,12 @@ local _, ns = ...
 local L = ns.L
 
 -- Shopping list modes
-ns.SHOP_MODES = { "tier", "all", "step", "queue", "tracked" }
-ns.SHOP_MODE_LABELS = { tier = L["Current tier"], all = L["Whole route"], step = L["Selected recipe"], queue = L["Craft queue"], tracked = L["Tracked items"] }
+ns.SHOP_MODES = { "list", "tier", "range", "all", "step", "queue", "tracked" }
+ns.SHOP_MODE_LABELS = { list = L["My list"], tier = L["Current tier"], range = L["Up to skill..."], all = L["Whole route"], step = L["Selected recipe"], queue = L["Craft queue"], tracked = L["Tracked items"] }
 ns.SHOP_MODE_HELP = {
+    list = L["Everything you added with + List, in one list."],
     tier = L["Guide steps until your next training rank."],
+    range = L["Guide steps from your skill up to a skill you choose."],
     all = L["Every guide step left, up to 300."],
     step = L["The recipe you select on the left."],
     queue = L["Everything in your craft queue."],
@@ -28,10 +30,132 @@ local function includeStep(self, prof, s, mode, cap, selectedStep)
     return mode == "all" or s.from < cap
 end
 
+---------------------------------------------------------------------------
+-- "Up to skill..." target, per profession (defaults to the next training rank)
+---------------------------------------------------------------------------
+function ns:ShopTarget(prof)
+    local t = self.char.shopTarget and self.char.shopTarget[prof.key]
+    if t then return t end
+    return self:NextCap(self:GetSkill(prof))
+end
+
+function ns:SetShopTarget(prof, n)
+    n = math.floor(tonumber(n) or 0)
+    if n < 1 then n = 1 elseif n > 300 then n = 300 end
+    self.char.shopTarget = self.char.shopTarget or {}
+    self.char.shopTarget[prof.key] = n
+    self:RefreshUI()
+end
+
+-- crafts of a step needed between your skill and a target skill
+function ns:CraftsUpTo(s, skill, target)
+    local lo, hi = math.max(skill, s.from), math.min(target, s.to)
+    if hi <= lo then return 0 end
+    if s.to <= s.from then return s.crafts end
+    return math.ceil(s.crafts * (hi - lo) / (s.to - s.from))
+end
+
+---------------------------------------------------------------------------
+-- My list: things you add from any scope, bought together.
+-- entry = { kind = "range", prof = key, to = 150 }
+--       | { kind = "recipe", prof = key, recipe = "Bolt of Silk Cloth", qty = 20 }
+--       | { kind = "item", id = 2589, name = "Linen Cloth", qty = 40 }
+---------------------------------------------------------------------------
+function ns:MyList()
+    self.char.myList = self.char.myList or {}
+    return self.char.myList
+end
+
+local function addEntry(self, e)
+    local list = self:MyList()
+    for _, x in ipairs(list) do
+        if x.kind == e.kind then
+            if e.kind == "range" and x.prof == e.prof then
+                x.to = math.max(x.to, e.to)
+                return
+            elseif e.kind == "recipe" and x.prof == e.prof and ns.norm(x.recipe) == ns.norm(e.recipe) then
+                x.qty = x.qty + e.qty
+                return
+            elseif e.kind == "item" and ((e.id and x.id == e.id) or (not e.id and x.name == e.name)) then
+                x.qty = x.qty + e.qty
+                return
+            end
+        end
+    end
+    list[#list + 1] = e
+end
+
+-- Adds what the shopping list shows right now (its scope) to My list.
+-- profs: the professions the panel shows. Returns how many entries were added.
+function ns:AddScopeToList(profs, mode, selectedStep)
+    local added = 0
+    if mode == "step" then
+        local prof = profs[1]
+        if prof and selectedStep then
+            local n = (selectedStep == self.shopQtyFor and self.shopQtyN) or self:RemainingCrafts(selectedStep, self:GetSkill(prof))
+            if n > 0 then addEntry(self, { kind = "recipe", prof = prof.key, recipe = selectedStep.recipe, qty = n }) added = added + 1 end
+        end
+    elseif mode == "queue" then
+        for _, e in ipairs(self:Queue()) do
+            addEntry(self, { kind = "recipe", prof = e.prof, recipe = e.recipe, qty = e.qty })
+            added = added + 1
+        end
+    elseif mode == "tracked" then
+        for _, t in pairs(self:Tracked()) do
+            if (t.need or 0) > 0 then addEntry(self, { kind = "item", id = t.id, name = t.name, qty = t.need }) added = added + 1 end
+        end
+    elseif mode == "tier" or mode == "range" or mode == "all" then
+        for _, prof in ipairs(profs) do
+            local skill = self:GetSkill(prof)
+            local to = (mode == "all" and 300) or (mode == "range" and self:ShopTarget(prof)) or self:NextCap(skill)
+            if to > skill then addEntry(self, { kind = "range", prof = prof.key, to = to }) added = added + 1 end
+        end
+    end
+    if added > 0 then
+        ns.Print((L["Added to My list (%d)."]):format(#self:MyList()))
+    else
+        ns.Print(L["Nothing to add - this scope needs no crafts."])
+    end
+    self:RefreshUI()
+    return added
+end
+
+function ns:RemoveFromList(entry)
+    local list = self:MyList()
+    for i, x in ipairs(list) do
+        if x == entry then table.remove(list, i) break end
+    end
+    self:RefreshUI()
+end
+
+function ns:ClearList()
+    wipe(self:MyList())
+    self:RefreshUI()
+end
+
+-- one line describing an entry
+function ns:ListEntryText(e)
+    if e.kind == "range" then
+        local prof = self.professions[e.prof]
+        if not prof then return e.prof end
+        local skill = self:GetSkill(prof)
+        if skill >= e.to then return (L["%s: reached %d"]):format(prof.name, e.to) end
+        return (L["%s: skill %d to %d"]):format(prof.name, skill, e.to)
+    elseif e.kind == "recipe" then
+        local prof = self.professions[e.prof]
+        return ("%s x%d  |cff999999(%s)|r"):format(self:RN(e.recipe, prof), e.qty, prof and prof.name or e.prof)
+    end
+    return ("%s x%d"):format(self:IN(e.name, e.id) or "?", e.qty)
+end
+
 -- Builds the list for one profession and merges it into acc.
-function ns:ComputeForProfession(prof, mode, selectedStep, acc)
+-- opts.target: steps up to this skill (partial steps count partly)
+-- opts.extra: extra step-shaped tables with fixed amounts (My list recipes)
+function ns:ComputeForProfession(prof, mode, selectedStep, acc, opts)
+    opts = opts or {}
     local skill = self:GetSkill(prof)
     local cap = self:NextCap(skill)
+    local target = opts.target or (mode == "range" and self:ShopTarget(prof)) or nil
     local need, order = {}, {}
 
     local function add(r, qty, usedBy)
@@ -59,9 +183,25 @@ function ns:ComputeForProfession(prof, mode, selectedStep, acc)
 
     local produced = {}
     local candidates = (mode == "step" and { selectedStep }) or (mode == "queue" and self:QueueSteps(prof)) or prof.steps
+    if mode == "list" then
+        candidates = {}
+        if target then for _, s in ipairs(prof.steps) do candidates[#candidates + 1] = s end end
+        for _, s in ipairs(opts.extra or {}) do candidates[#candidates + 1] = s end
+    end
     for _, s in ipairs(candidates) do
-        if mode == "step" or mode == "queue" or includeStep(self, prof, s, mode, cap, selectedStep) then
-            local n = self:RemainingCrafts(s, skill)
+        local use
+        if s.fixed or mode == "step" or mode == "queue" then
+            use = true
+        elseif target then
+            use = self:IsActive(prof, s)
+        else
+            use = includeStep(self, prof, s, mode, cap, selectedStep)
+        end
+        if use then
+            local n
+            if s.fixed then n = s.crafts
+            elseif target and mode ~= "step" then n = self:CraftsUpTo(s, skill, target)
+            else n = self:RemainingCrafts(s, skill) end
             if mode == "step" and s == self.shopQtyFor and self.shopQtyN then n = self.shopQtyN end
             if n > 0 then
                 local reagents, yield = self:GetStepReagents(prof, s)
@@ -133,6 +273,37 @@ function ns:ComputeShopping(profs, mode, selectedStep)
         for k, t in pairs(self:Tracked()) do
             acc.rows[k] = { key = k, name = t.name, id = t.id, need = t.need, vendor = t.name and ns.VENDOR[t.name] or nil, usedBy = { Tracked = true } }
             acc.order[#acc.order + 1] = k
+        end
+    elseif mode == "list" then
+        -- group My list by profession: the highest skill target plus fixed recipe amounts
+        local per, porder = {}, {}
+        for _, e in ipairs(self:MyList()) do
+            if e.kind == "item" then
+                local k = self:ItemKey(e.name, e.id)
+                local a = acc.rows[k]
+                if not a then
+                    a = { key = k, name = e.name, id = e.id, need = 0, vendor = e.name and ns.VENDOR[e.name] or nil, usedBy = {}, profs = {} }
+                    acc.rows[k] = a
+                    acc.order[#acc.order + 1] = k
+                end
+                a.need = a.need + e.qty
+                a.usedBy[L["My list"]] = true
+            else
+                local prof = self.professions[e.prof]
+                if prof then
+                    local g = per[prof]
+                    if not g then g = { extra = {} } per[prof] = g porder[#porder + 1] = prof end
+                    if e.kind == "range" then
+                        g.target = math.max(g.target or 0, e.to)
+                    else
+                        local st = self:QueueStep({ prof = e.prof, recipe = e.recipe, qty = e.qty })
+                        if st then g.extra[#g.extra + 1] = st end
+                    end
+                end
+            end
+        end
+        for _, prof in ipairs(porder) do
+            self:ComputeForProfession(prof, "list", nil, acc, per[prof])
         end
     else
         for _, prof in ipairs(profs) do
