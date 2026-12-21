@@ -2227,6 +2227,8 @@ ns.recipeIDs = {
 }
 
 ns.itemIDs = {
+    ["Orange Dye"]=6261,
+    ["Chimera Leather"]=15423,
     ["Peculiar Fungus"]=266138,
     ["Incendius\' Fury"]=266139,
     ["Scholomance Ritual Candle"]=266140,

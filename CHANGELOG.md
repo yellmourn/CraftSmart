@@ -1,5 +1,9 @@
 # CraftSmart Changelog
 
+## 1.60.1t
+
+- Leatherworking and Tailoring guides updated to the latest wow-professions.com routes (new pattern options from 235 and 250).
+
 ## 1.60.1s
 
 - New "My list" in the shopping list: press + List to add any scope, recipe or skill range, then buy everything at once.
